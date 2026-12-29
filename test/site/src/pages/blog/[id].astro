@@ -1,0 +1,7 @@
+---
+import { Image } from 'astro:assets';
+import dot from '../../assets/dot.png';
+export const prerender = true;
+export const getStaticPaths = () => [{ params: { id: '日本語' } }];
+---
+<html lang="ja"><body><Image src={dot} alt="" width={2} height={2} /></body></html>

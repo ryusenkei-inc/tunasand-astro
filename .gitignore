@@ -1,0 +1,4 @@
+node_modules/
+# ビルドの出力
+dist/
+*.tgz
