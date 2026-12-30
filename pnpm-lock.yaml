@@ -845,7 +845,7 @@ packages:
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
   '@tunasand/sdk@0.53.0':
-    resolution: {integrity: sha512-wWt/JQD3//hIsWwkCE8K2BjeU1colFu8JawWYBhud6qPil2kabg7pR43DqVTkcwHaMjmq23DsYRygr6Y2OnKPw==}
+    resolution: {integrity: sha512-25AhJKYSqVyQI2+yAM/1IuZPwNAk67YVFelfG2ozTkxngo3Yi21001ww93vVlMSntkZ7vdHhKfU1wHBDd8sVQw==}
     hasBin: true
     peerDependencies:
       react: '>=19 <20'
