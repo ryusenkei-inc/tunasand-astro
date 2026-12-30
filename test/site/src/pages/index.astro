@@ -1,0 +1,7 @@
+---
+import { operations } from '@tunasand/sdk/site/operations';
+const records = (await operations().call('delivery.read', { collection: 'posts' })) as { title: string }[];
+Astro.cookies.set('a', '1');
+Astro.cookies.set('b', '2');
+---
+<html lang="ja"><body><h1>SSR</h1><ul>{records.map((r) => <li>{r.title}</li>)}</ul></body></html>
