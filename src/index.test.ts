@@ -1,25 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { siteBuildOf, type SiteBuild } from '@tunasand/sdk/app/build';
+import { join } from 'node:path';
+import { buildArtifact, siteDigestOf } from '@tunasand/sdk/app/artifact';
+import { siteBuildOf } from '@tunasand/sdk/app/build';
 import { describe, expect, it } from 'vitest';
 import { buildSite } from '../test/build.ts';
 import { prerenderedPages, withoutLocalPaths } from './index.ts';
-
-/* 成果物の組み立てと索引の要約は、SDK の公開の入口にない。試験は、インストールした SDK の dist のモジュールを場所で読む
-   読む SDK は peer の幅の下限の版（peer.test.ts） */
-type Artifact = Readonly<{
-  index: Readonly<{ modules: readonly { type: string; path: string; bytes: number }[]; migrations: readonly { database: string; name: string }[] }>;
-  contents: ReadonlyMap<string, () => Uint8Array>;
-}>;
-const SDK_DIST = dirname(dirname(createRequire(import.meta.url).resolve('@tunasand/sdk/app/build')));
-const sdkModule = <T>(path: string): Promise<T> => import(pathToFileURL(join(SDK_DIST, path)).href) as Promise<T>;
-const { buildArtifact } = await sdkModule<{
-  buildArtifact: (options: { dir: string; build: SiteBuild; manifestVersion: number; targets: { values: string[]; localPaths: string[] } }) => Promise<{ artifact?: Artifact; findings: readonly unknown[] }>;
-}>('cli/artifact/artifact.js');
-const { siteDigestOf } = await sdkModule<{ siteDigestOf: (index: Artifact['index']) => Promise<string> }>('cli/artifact/format/siteIndex.js');
 
 describe('ビルドの出力', () => {
   it('事前に描画したページだけを、URL のパスにする', () => {
