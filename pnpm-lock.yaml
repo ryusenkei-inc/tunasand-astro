@@ -14,8 +14,8 @@ importers:
   .:
     devDependencies:
       '@tunasand/sdk':
-        specifier: 0.53.0
-        version: 0.53.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)
+        specifier: 0.54.0
+        version: 0.54.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.12
@@ -844,8 +844,8 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@tunasand/sdk@0.53.0':
-    resolution: {integrity: sha512-25AhJKYSqVyQI2+yAM/1IuZPwNAk67YVFelfG2ozTkxngo3Yi21001ww93vVlMSntkZ7vdHhKfU1wHBDd8sVQw==}
+  '@tunasand/sdk@0.54.0':
+    resolution: {integrity: sha512-lrwmo4pkHyOWa+30eNjBcoxBAfibRtTxpyNx9Go2JXtL4/jQX35xcS0dHXVJ5lvr+Z6ZH59glW4EBEi/6XlFXA==}
     hasBin: true
     peerDependencies:
       react: '>=19 <20'
@@ -2616,7 +2616,7 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@tunasand/sdk@0.53.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)':
+  '@tunasand/sdk@0.54.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)':
     dependencies:
       '@remote-dom/core': 1.12.1
       '@ryusenkei/core': 0.9.0
