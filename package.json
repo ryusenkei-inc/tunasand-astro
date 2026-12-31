@@ -47,7 +47,7 @@
     "check:pack": "node scripts/check-pack.ts"
   },
   "devDependencies": {
-    "@tunasand/sdk": "0.54.0",
+    "@tunasand/sdk": "0.56.0",
     "@types/node": "^26.6.6",
     "astro": "^7.4.4",
     "tsdown": "^0.23.7",
@@ -55,7 +55,7 @@
     "vitest": "^5.0.5"
   },
   "peerDependencies": {
-    "@tunasand/sdk": ">=0.54.0 <1.0.0",
+    "@tunasand/sdk": ">=0.56.0 <1.0.0",
     "astro": ">=7 <8"
   }
 }
