@@ -852,7 +852,7 @@ packages:
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
   '@tunasand/sdk@0.56.0':
-    resolution: {integrity: sha512-hxGv2cIxigxNClDPYVHoGKdbKKr2t96Rb3Bi8kcv2QUs6kt7hjrMtIv+ICfP7GkqBXzDpgPskgozUvU2imfNDQ==}
+    resolution: {integrity: sha512-9J5OXc1n4vUtbOdq6jW83aqUk9HW5Nh5TXhna07vc3fjId+NTc0wobZJy9C0n+dcs3Fwc1sEVWOAcSSTi0c3Hw==}
     hasBin: true
     peerDependencies:
       react: '>=19 <20'
