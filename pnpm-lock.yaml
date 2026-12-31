@@ -852,7 +852,7 @@ packages:
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
   '@tunasand/sdk@0.56.0':
-    resolution: {integrity: sha512-9J5OXc1n4vUtbOdq6jW83aqUk9HW5Nh5TXhna07vc3fjId+NTc0wobZJy9C0n+dcs3Fwc1sEVWOAcSSTi0c3Hw==}
+    resolution: {integrity: sha512-ICk5atl2tRlXoL5EDQWxUzg4RgG0xZLR3GPlbMt9Jyp7mihrl8moItjf9pBBPCZ5gCejDiG1M56mAwbS2nMvCw==}
     hasBin: true
     peerDependencies:
       react: '>=19 <20'
@@ -863,8 +863,8 @@ packages:
       react-dom:
         optional: true
 
-  '@tunasand/spec@0.6.7':
-    resolution: {integrity: sha512-EoKi+8iCSJrAkpB3VivHHqxvK06OLX4uR/Q+8bhX+QtTPbRUAzaso6J17761vh1eTfVYjqk+Ag/weRwM4sQbfw==}
+  '@tunasand/spec@0.6.10':
+    resolution: {integrity: sha512-4BbBVdPe7Ec3yRQmsRS9YBSd8Zn14/DF7UrVuypV/TkvNHIL28sBWhhaoAp9H++Ql/thBEsFuO/kIphAn+4aUg==}
 
   '@tybys/wasm-util@0.11.3':
     resolution: {integrity: sha512-XH2aTATkLWMdOSvCl33Ntplqo75WQThGtsY1Qo7Fw7tMVh4HimC06fVYlZnErRZbBUNvmK5caxo3CZJxyHTsiQ==}
@@ -2487,7 +2487,7 @@ snapshots:
       '@remote-dom/core': 1.12.1
       '@ryusenkei/core': 0.9.0
       '@ryusenkei/web': 0.17.0
-      '@tunasand/spec': 0.6.7
+      '@tunasand/spec': 0.6.10
       ajv: 8.21.0
       esbuild: 0.28.2
       json-schema-to-typescript: 15.0.4
@@ -2501,7 +2501,7 @@ snapshots:
       - '@types/react'
       - preact
 
-  '@tunasand/spec@0.6.7': {}
+  '@tunasand/spec@0.6.10': {}
 
   '@tybys/wasm-util@0.11.3':
     optional: true
