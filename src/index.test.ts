@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { buildArtifact, siteDigestOf } from '@tunasand/sdk/app/artifact';
-import { siteBuildOf } from '@tunasand/sdk/app/build';
+import { siteBuildOf, sitePathOf } from '@tunasand/sdk/app/build';
 import { describe, expect, it } from 'vitest';
 import { buildSite } from '../test/build.ts';
 import { prerenderedPages, withoutLocalPaths } from './index.ts';
@@ -11,8 +11,19 @@ describe('ビルドの出力', () => {
   it('事前に描画したページだけを、URL のパスにする', () => {
     expect(prerenderedPages(['index.html', 'about/index.html', '404.html', 'verify.html', 'blog/日本/index.html', 'a.css', 'flat.html'],
       ['', 'about/', '404', 'blog/%E6%97%A5%E6%9C%AC/', '/flat'])).toEqual({
-      'index.html': '/', 'about/index.html': '/about', '404.html': '/404', 'blog/日本/index.html': '/blog/日本', 'flat.html': '/flat',
+      'index.html': '/', 'about/index.html': '/about', '404.html': '/404', 'blog/日本/index.html': '/blog/%E6%97%A5%E6%9C%AC', 'flat.html': '/flat',
     });
+  });
+
+  it('復号した文字、予約の文字、%27、小文字の16進のどれで書かれたパスでも、SDK の正規の形で照合し、その形をページの URL のパスにすること', () => {
+    expect(prerenderedPages(['s/日本/index.html', "s/it's/index.html", 's/a(b)/index.html', 's/a b/index.html', 's/x!y.html', 's/none/index.html'],
+      ['s/%e6%97%a5%e6%9c%ac/', 's/it%27s/', "s/a%28b%29", '/s/a%20b/', 's/x!y', 's/other/'])).toEqual({
+      's/日本/index.html': '/s/%E6%97%A5%E6%9C%AC', "s/it's/index.html": "/s/it's", 's/a(b)/index.html': '/s/a(b)', 's/a b/index.html': '/s/a%20b', 's/x!y.html': '/s/x!y',
+    });
+  });
+
+  it('正規にできないパスのファイルは、ページにしないこと', () => {
+    expect(prerenderedPages(['50%/index.html', 'a%2Fb/index.html', 'ok/index.html'], ['50%/', 'a%2Fb/', 'ok/'])).toEqual({ 'ok/index.html': '/ok' });
   });
 
   it('PC のパスを残さない', () => {
@@ -84,6 +95,27 @@ describe('ビルドの出力', () => {
     }
     expect(new Set(digests).size).toBe(1);
   }, 120_000);
+
+  it('日本語と予約の文字のページを、正規の形の URL のパスにすること', async () => {
+    const ids = ["it's", 'a(b)', '日本語', 'a b', 'x!y'];
+    const site = await buildSite({
+      'src/pages/s/[id].astro': `---
+export const prerender = true;
+export const getStaticPaths = () => ${JSON.stringify(ids.map((id) => ({ params: { id } })))};
+---
+<p>s</p>`,
+    });
+    try {
+      expect([site.output, site.ok]).toEqual([site.output, true]);
+      const build = siteBuildOf(JSON.parse(readFileSync(join(site.dist, 'tunasand-build.json'), 'utf8')))!;
+      expect(Object.fromEntries(Object.entries(build.pages!).filter(([file]) => file.startsWith('s/')))).toEqual({
+        "s/it's/index.html": "/s/it's", 's/a(b)/index.html': '/s/a(b)', 's/日本語/index.html': '/s/%E6%97%A5%E6%9C%AC%E8%AA%9E', 's/a b/index.html': '/s/a%20b', 's/x!y/index.html': '/s/x!y',
+      });
+      expect(Object.values(build.pages!).every((path) => sitePathOf(path) === path)).toBe(true);
+    } finally {
+      site.remove();
+    }
+  }, 60_000);
 
   it('wasm を別のモジュールにし、マイグレーションを含め、source map と PC のパスと環境の値を残さない', async () => {
     const wasm = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]);

@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { CodeOperations } from '@tunasand/sdk/app/code';
 import { provideOperations } from '@tunasand/sdk/site/operations';
-import { BUILD_FILE, type Reviewed, type SiteBuild, type SiteBuildRules } from '@tunasand/sdk/app/build';
+import { BUILD_FILE, sitePathOf, type Reviewed, type SiteBuild, type SiteBuildRules } from '@tunasand/sdk/app/build';
 import type { AstroIntegration, AstroUserConfig } from 'astro';
 
 /* @tunasand/astro の入口: サイトを Tunasand のコードとしてビルドする Astro のアダプター（Node、ビルドと開発だけ）
@@ -168,8 +168,8 @@ const pathsPlugin = (): VitePlugin => {
 const filesUnder = (dir: string, prefix = ''): string[] => readdirSync(`${dir}/${prefix}`, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? filesUnder(dir, `${prefix}${e.name}/`) : [`${prefix}${e.name}`]));
 
-/** 事前に描画したページの URL のパス */
-const pagePathOf = (pathname: string) => `/${decodeURI(pathname).replace(/^\/+|\/+$/g, '')}`;
+/** 事前に描画したページの URL のパス（SDK の正規の形。正規にできなければ null） */
+const pagePathOf = (pathname: string) => sitePathOf(`/${pathname.replace(/^\/+|\/+$/g, '')}`);
 
 /** 事前に描画したページのファイルと、その URL のパス */
 export function prerenderedPages(files: readonly string[], pathnames: readonly string[]): Record<string, string> {
@@ -177,7 +177,7 @@ export function prerenderedPages(files: readonly string[], pathnames: readonly s
   return Object.fromEntries(files.flatMap((file) => {
     if (!file.endsWith('.html')) return [];
     const path = pagePathOf(`/${file}`.replace(/\.html$/, '').replace(/\/index$/, '') || '/');
-    return paths.has(path) ? [[file, path]] : [];
+    return path !== null && paths.has(path) ? [[file, path]] : [];
   }));
 }
 
