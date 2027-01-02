@@ -7,7 +7,7 @@ An adapter that builds an Astro site as code hosted by [Tunasand](https://tunasa
 
 ## Install
 
-`@tunasand/sdk` (`>=0.56.0 <1.0.0`) and `astro` (`>=7 <8`) are peer dependencies. The site depends on both.
+`@tunasand/sdk` (`>=0.72.0 <1.0.0`) and `astro` (`>=7 <8`) are peer dependencies. The site depends on both.
 
 ```sh
 npm install @tunasand/astro @tunasand/sdk astro
