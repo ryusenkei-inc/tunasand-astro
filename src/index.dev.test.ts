@@ -8,7 +8,7 @@ it('開発サーバーの要求に、設定の操作を渡すこと', async () =
   const { root, remove } = copySite();
   writeFileSync(join(root, 'astro.config.ts'), withAdapterPaths(`import tunasand from '../../src/index.ts';
 const operations = {
-  call: async (name) => (name === 'delivery.read' ? [{ title: '記録' }] : null),
+  call: async (name) => (name === 'site.values.get' ? { value: '記録' } : null),
   open: async () => new Response(null, { status: 404 }),
   fetch: async () => { throw new Error('denied'); },
   log: async () => {},
