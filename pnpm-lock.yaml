@@ -14,8 +14,8 @@ importers:
   .:
     devDependencies:
       '@tunasand/sdk':
-        specifier: 0.56.0
-        version: 0.56.0(react@19.3.1)
+        specifier: 0.72.0
+        version: 0.72.0(react@19.3.1)
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.12
@@ -210,6 +210,9 @@ packages:
   '@capsizecss/unpack@4.0.1':
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
+
+  '@cfworker/json-schema@4.1.8':
+    resolution: {integrity: sha512-VwbbNDbsYFimYnp9xSdm37HwWj8EAomlWWdPB37wzxUF6CREMB5jXvJB2+/EwLiOVmbyotefzWekLWCwVhMM8Q==}
 
   '@clack/core@1.6.1':
     resolution: {integrity: sha512-/bJEvzXcgWuN0epIL1CEnGArWZFRa4wtLYKwI+yQzt/61sJUA6kpsF+Aj+bRIExVgmPBY5vC7ewMQGjMs+sKUg==}
@@ -851,8 +854,20 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@tunasand/sdk@0.56.0':
-    resolution: {integrity: sha512-ICk5atl2tRlXoL5EDQWxUzg4RgG0xZLR3GPlbMt9Jyp7mihrl8moItjf9pBBPCZ5gCejDiG1M56mAwbS2nMvCw==}
+  '@tanstack/query-core@5.109.0':
+    resolution: {integrity: sha512-D4HU6uqb2+PQfew0sr2nPJNrN3r10DNohrrlRoqaPXu8UznIt0VlIpfVRAlihfnmt3J0clIc/inD5qja5c2Weg==}
+
+  '@tanstack/react-query@5.109.0':
+    resolution: {integrity: sha512-qjyRLMe2kAm2yfoKdj+epKcQ/OcFggVDvDAr1MHxrOnoRKTx9oHqdynnVXjuIG8NsP861td1QvwD4OTesUSdwg==}
+    peerDependencies:
+      '@types/react': ^18 || ^19
+      react: ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@tunasand/sdk@0.72.0':
+    resolution: {integrity: sha512-vH83CNvnt1kToBvK141jjpu1cNN6UPtbrz/nF8aN9DPIh3bcKeYb3+PJYJLhPu6+wWB95mM+izVLvAaN8HVAtw==}
     hasBin: true
     peerDependencies:
       react: '>=19 <20'
@@ -863,8 +878,8 @@ packages:
       react-dom:
         optional: true
 
-  '@tunasand/spec@0.6.10':
-    resolution: {integrity: sha512-4BbBVdPe7Ec3yRQmsRS9YBSd8Zn14/DF7UrVuypV/TkvNHIL28sBWhhaoAp9H++Ql/thBEsFuO/kIphAn+4aUg==}
+  '@tunasand/spec@0.14.0':
+    resolution: {integrity: sha512-+2nlUl9AQTQkYiUiQROq7CW8VyQE6owkguzv2GsnywbgArjjojAvplmhu/JWdptfspaasC79HbyZlI7rM77ZrA==}
 
   '@tybys/wasm-util@0.11.3':
     resolution: {integrity: sha512-XH2aTATkLWMdOSvCl33Ntplqo75WQThGtsY1Qo7Fw7tMVh4HimC06fVYlZnErRZbBUNvmK5caxo3CZJxyHTsiQ==}
@@ -2071,6 +2086,8 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
+  '@cfworker/json-schema@4.1.8': {}
+
   '@clack/core@1.6.1':
     dependencies:
       fast-string-width: 3.0.2
@@ -2482,14 +2499,24 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@tunasand/sdk@0.56.0(react@19.3.1)':
+  '@tanstack/query-core@5.109.0': {}
+
+  '@tanstack/react-query@5.109.0(react@19.3.1)':
     dependencies:
+      '@tanstack/query-core': 5.109.0
+      react: 19.3.1
+
+  '@tunasand/sdk@0.72.0(react@19.3.1)':
+    dependencies:
+      '@cfworker/json-schema': 4.1.8
       '@remote-dom/core': 1.12.1
       '@ryusenkei/core': 0.9.0
       '@ryusenkei/web': 0.17.0
-      '@tunasand/spec': 0.6.10
+      '@tanstack/react-query': 5.109.0(react@19.3.1)
+      '@tunasand/spec': 0.14.0
       ajv: 8.21.0
       esbuild: 0.28.2
+      intl-messageformat: 12.2.2
       json-schema-to-typescript: 15.0.4
       temporal-polyfill: 1.0.9
       use-intl: 4.16.2(react@19.3.1)
@@ -2501,7 +2528,7 @@ snapshots:
       - '@types/react'
       - preact
 
-  '@tunasand/spec@0.6.10': {}
+  '@tunasand/spec@0.14.0': {}
 
   '@tybys/wasm-util@0.11.3':
     optional: true

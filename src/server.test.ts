@@ -59,8 +59,8 @@ describe('入口', () => {
   });
 
   it('ほかの種類を、登録した処理に渡す', async () => {
-    const code = siteCode(appOf(), { check: async () => ({ issues: [], values: { n: await operations().call('x') } }) });
-    expect(await code({ trigger: 'check', name: 'n', input: 1 }, failing)).toEqual({ issues: [], values: { n: 1 } });
+    const code = siteCode(appOf(), { check: async () => ({ issues: [], values: { n: (await operations().fetch('https://example.jp/')).status } }) });
+    expect(await code({ trigger: 'check', name: 'n', input: 1 }, failing)).toEqual({ issues: [], values: { n: 200 } });
     for (const call of [{ trigger: 'event', name: 'n', id: 'i', occurred_at: 't', data: 1 }, { trigger: 'schedule', name: 'n', scheduled_at: 't' }] as const) {
       await expect(code(call, failing)).rejects.toThrow('code_trigger_unregistered');
     }
